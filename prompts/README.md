@@ -1,6 +1,6 @@
 # Lab 1.4
 
-# /prompts/ – AI Agent Prompts
+# AI Agent Prompts
 
 This directory documents how the proposed thesis system is used as an end-to-end solution implemented by a single AI agent.
 
