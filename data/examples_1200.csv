@@ -1,1 +1,85 @@
-attendance,assignment_average,quiz_average,study_hours,participation,gpa,predicted_grade,risk_level,recommendation
+import pandas as pd
+import random
+
+rows = []
+
+for _ in range(1200):
+
+    attendance = random.randint(40, 100)
+    assignment_average = random.randint(40, 100)
+    quiz_average = random.randint(40, 100)
+    study_hours = random.randint(1, 20)
+    participation = random.randint(1, 10)
+    gpa = round(random.uniform(1.5, 4.0), 2)
+
+    avg = (
+        attendance/100 +
+        assignment_average/100 +
+        quiz_average/100 +
+        study_hours/20 +
+        participation/10 +
+        gpa/4
+    ) / 6
+
+    if avg >= 0.80:
+        predicted_grade = "A"
+        risk_level = "Low"
+        recommendation = "Maintain current study strategy"
+
+    elif avg >= 0.65:
+        predicted_grade = "B"
+        risk_level = "Low"
+        recommendation = "Continue current study habits"
+
+    elif avg >= 0.50:
+        predicted_grade = "C"
+        risk_level = "Medium"
+        recommendation = "Increase weekly study hours"
+
+    elif avg >= 0.35:
+        predicted_grade = "D"
+        risk_level = "High"
+        recommendation = "Seek academic support"
+
+    else:
+        predicted_grade = "F"
+        risk_level = "High"
+        recommendation = "Immediate intervention required"
+
+    rows.append([
+        attendance,
+        assignment_average,
+        quiz_average,
+        study_hours,
+        participation,
+        gpa,
+        predicted_grade,
+        risk_level,
+        recommendation
+    ])
+
+df = pd.DataFrame(
+    rows,
+    columns=[
+        "attendance",
+        "assignment_average",
+        "quiz_average",
+        "study_hours",
+        "participation",
+        "gpa",
+        "predicted_grade",
+        "risk_level",
+        "recommendation"
+    ]
+)
+
+df.to_csv(
+    "student_performance_examples_1200.csv",
+    index=False
+)
+
+print(df.head())
+print()
+print("Rows:", len(df))
+print()
+print("CSV saved as student_performance_examples_1200.csv")
